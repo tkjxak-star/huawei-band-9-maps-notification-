@@ -12,6 +12,17 @@ final class Arrow {
             Pattern.CASE_INSENSITIVE);
     private static final String[] ARROWS = {"↓", "↖", "↗", "←", "→", "↑"};
 
+    /** Panah besar 5x5 sesuai simbol di awal judul. */
+    static String art(String title) {
+        if (title.startsWith("←")) return "□□■□□\n□■□□□\n■■■■■\n□■□□□\n□□■□□";
+        if (title.startsWith("→")) return "□□■□□\n□□□■□\n■■■■■\n□□□■□\n□□■□□";
+        if (title.startsWith("↑")) return "□□■□□\n□■■■□\n■□■□■\n□□■□□\n□□■□□";
+        if (title.startsWith("↓")) return "□□■□□\n□□■□□\n■□■□■\n□■■■□\n□□■□□";
+        if (title.startsWith("↖")) return "■■■■□\n■■□□□\n■□■□□\n■□□■□\n□□□□■";
+        if (title.startsWith("↗")) return "□■■■■\n□□□■■\n□□■□■\n□■□□■\n■□□□□";
+        return "";
+    }
+
     static String of(String instruction) {
         Matcher m = P.matcher(instruction);
         if (!m.find()) return "";

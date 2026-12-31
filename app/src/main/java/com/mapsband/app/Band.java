@@ -14,10 +14,13 @@ final class Band {
         // ID baru tiap kali, supaya dianggap notifikasi baru oleh Huawei Health
         if (lastId != 0) nm.cancel(lastId);
         lastId = (lastId % 1000) + 1;
+        String art = Arrow.art(title);
+        String body = art.isEmpty() ? text : art + "\n" + text;
         nm.notify(lastId, new Notification.Builder(c, CHANNEL)
                 .setSmallIcon(android.R.drawable.ic_dialog_map)
                 .setContentTitle(title)
-                .setContentText(text)
+                .setContentText(body)
+                .setStyle(new Notification.BigTextStyle().bigText(body))
                 .build());
     }
 }
