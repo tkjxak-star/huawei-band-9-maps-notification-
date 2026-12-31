@@ -26,8 +26,13 @@ public class MainActivity extends Activity {
 
         Button test = new Button(this);
         test.setText("2. Tes kirim ke band (5 detik)");
-        test.setOnClickListener(v -> v.postDelayed(() ->
-                Band.send(getApplicationContext(), "200 m", "Belok kiri (tes)"), 5000));
+        String[] samples = {"Belok kiri", "Belok kanan", "Lurus terus", "Putar balik"};
+        int[] next = {0};
+        test.setOnClickListener(v -> {
+            String s = samples[next[0]++ % samples.length];
+            v.postDelayed(() -> Band.send(getApplicationContext(),
+                    Arrow.of(s) + " 200 m", s + " (tes)"), 5000);
+        });
 
         root.addView(access);
         root.addView(test);

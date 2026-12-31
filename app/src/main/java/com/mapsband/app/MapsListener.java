@@ -24,7 +24,8 @@ public class MapsListener extends NotificationListenerService {
         if (text.equals(lastText) && now - lastSent < REPEAT_MS) return;
         lastText = text;
         lastSent = now;
-        Band.send(this, title, text);
+        String arrow = Arrow.of(title + " " + text);
+        Band.send(this, (arrow + " " + title).trim(), text);
     }
 
     private static String str(CharSequence s) {
