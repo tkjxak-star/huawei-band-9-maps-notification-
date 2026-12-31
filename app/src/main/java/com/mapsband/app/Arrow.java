@@ -12,14 +12,14 @@ final class Arrow {
             Pattern.CASE_INSENSITIVE);
     private static final String[] ARROWS = {"↓", "↖", "↗", "←", "→", "↑"};
 
-    /** Panah besar 5x5 sesuai simbol di awal judul. */
-    static String art(String title) {
-        if (title.startsWith("←")) return "□□■□□\n□■□□□\n■■■■■\n□■□□□\n□□■□□";
-        if (title.startsWith("→")) return "□□■□□\n□□□■□\n■■■■■\n□□□■□\n□□■□□";
-        if (title.startsWith("↑")) return "□□■□□\n□■■■□\n■□■□■\n□□■□□\n□□■□□";
-        if (title.startsWith("↓")) return "□□■□□\n□□■□□\n■□■□■\n□■■■□\n□□■□□";
-        if (title.startsWith("↖")) return "■■■■□\n■■□□□\n■□■□□\n■□□■□\n□□□□■";
-        if (title.startsWith("↗")) return "□■■■■\n□□□■■\n□□■□■\n□■□□■\n■□□□□";
+    /** Kata arah untuk simbol di awal judul, kosong jika tidak ada panah. */
+    static String label(String title) {
+        if (title.startsWith("←")) return "KIRI";
+        if (title.startsWith("→")) return "KANAN";
+        if (title.startsWith("↑")) return "LURUS";
+        if (title.startsWith("↓")) return "PUTAR BALIK";
+        if (title.startsWith("↖")) return "SERONG KIRI";
+        if (title.startsWith("↗")) return "SERONG KANAN";
         return "";
     }
 
